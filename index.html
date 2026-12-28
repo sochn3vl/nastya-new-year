@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Настюше❤️‍🔥 — новогодний привет от Кати</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <section class="hero" id="top">
+      <div class="hero__card">
+        <div class="hero__garland" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="hero__badge">Лично в руки • Настюше❤️‍🔥</div>
+
+        <h1 class="hero__title">Привет Насте из&nbsp;будущего</h1>
+
+        <p class="hero__subtitle">
+          Помнишь старое домашнее видео, где я уговаривала маленькую тебя сказать
+          <em>«привет Насте из будущего»</em>, а ты показывала язык и возмущалась:
+          <strong>«У меня не две Насти, я одна! Я и так из прошлого!»</strong>?
+        </p>
+
+        <p class="hero__lead">
+          Тогда передавать привет ты отказалась — поэтому в этот Новый год его передаю тебе я.
+          Я собрала здесь маленькую страничку только про нас и наш с тобой чат.
+        </p>
+
+        <div class="hero__from">От твоей старшей сестры Кати 🩷</div>
+
+        <button class="btn btn--primary" id="open-gift-btn" type="button">
+          Открыть подарок ✨
+        </button>
+      </div>
+    </section>
+
+    <section class="section reveal" id="letter">
+      <div class="card card--paper">
+        <div class="section__eyebrow">Письмо перед курантами</div>
+        <h2 class="section__title">Куку, Настюш!</h2>
+
+        <div class="letter-text">
+          <p>
+            Если бы наш Телеграм умел подводить настоящие итоги, он бы точно знал, из чего состоят наши годы.
+          </p>
+          <p>
+            Из твоих длинных голосовых, за которые ты вечно извиняешься, а для меня они пролетают как полминуты — потому что мне правда важно и интересно всё, что у тебя происходит.
+            Из наших неизменных сборов: твоего <em>«напиши плиз за 5 минут до выхода»</em>, моего <em>«Куку, едем) И захвати мои посылки!»</em> и твоего отчёта <em>«обуваюсь — я вышла»</em>.
+          </p>
+          <p>
+            Из наших вечных битв щедрости, где я пишу <em>«Возвращать не надо!!!! Я обижусь»</em>, ты отвечаешь <em>«я тожее)»</em>, а потом на мой день рождения сама заказываешь всё подряд со словами <em>«будет и то и то — поздно)»</em>.
+          </p>
+          <p>
+            И, конечно, из того самого ночного шедевра, где мы с тобой в одном кадре — потому что против фразы <strong>«мама принтер»</strong> вообще не попрёшь.
+          </p>
+        </div>
+
+        <div class="media-slot">
+          <div class="media-frame media-frame--video">
+            <video src="media/slot-01.mp4" controls playsinline preload="metadata"></video>
+          </div>
+          <p class="media-caption">
+            Наше сплит-видео «сестра младшая / сестра старшая», которое ты смонтировала в час ночи и подписала «мама принтер».
+          </p>
+        </div>
+
+        <div class="section__cta">
+          <a class="btn btn--secondary" href="#quiz">Проверить нашу память →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="quiz">
+      <div class="card">
+        <div class="section__eyebrow">Маленькая игра по переписке</div>
+        <h2 class="section__title">Викторина «Точно мы»</h2>
+        <p class="section__desc">
+          Семь вопросов, на которые не ответит никто в мире, кроме нас с тобой.
+        </p>
+
+        <div class="quiz" id="quiz-app">
+          <div class="quiz__top">
+            <span class="quiz__counter" id="quiz-counter">Вопрос 1 из 7</span>
+            <div class="quiz__progress" aria-hidden="true">
+              <div class="quiz__progress-bar" id="quiz-progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="quiz__body" id="quiz-body">
+            <h3 class="quiz__question" id="quiz-question"></h3>
+            <div class="quiz__options" id="quiz-options"></div>
+
+            <div class="quiz__feedback hidden" id="quiz-feedback">
+              <div class="quiz__feedback-tag" id="quiz-feedback-tag"></div>
+              <p class="quiz__feedback-text" id="quiz-feedback-text"></p>
+              <button class="btn btn--primary btn--full" id="quiz-next-btn" type="button">
+                Дальше →
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz__result hidden" id="quiz-result">
+            <div class="quiz__score-badge" id="quiz-score-badge"></div>
+            <h3 class="quiz__result-title" id="quiz-result-title"></h3>
+            <p class="quiz__result-text" id="quiz-result-text"></p>
+            <div class="quiz__result-actions">
+              <a class="btn btn--primary btn--full" href="#memories">Листать наши воспоминания ↓</a>
+              <button class="btn btn--ghost btn--full" id="quiz-restart-btn" type="button">
+                Пройти ещё раз
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="memories">
+      <div class="section__header-outside">
+        <div class="section__eyebrow">Хроника тепла</div>
+        <h2 class="section__title section__title--light">Лента наших моментов</h2>
+        <p class="section__desc section__desc--light">
+          Несколько кадров и голосов из нашего чата, от которых сразу становится тепло.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="memory-card card reveal">
+          <div class="memory-card__date">Июнь 2023 • Секретные переговоры</div>
+          <h3 class="memory-card__title">Бабочки и договор «оставить до осени»</h3>
+          <p class="memory-card__text">
+            Тот самый день, когда ты осторожно спросила, во сколько лет я набила свою первую тату (в 16 — и сразу попросила тебя не повторять моих ошибок 😄), прислала этих бабочек со словами «такую хочу» и мы дружно решили не ходить пол-лета с пакетом на руке, а отложить разговор до осени.
+          </p>
+          <div class="media-slot">
+            <div class="media-frame media-frame--photo">
+              <img src="media/slot-02.jpg" alt="Тату-бабочки с подписью «такую хочу»" />
+            </div>
+            <p class="media-caption">
+              То самое фото с тремя бабочками и твоей подписью «такую хочу», с которого начался наш совет про первую татуировку.
+            </p>
+          </div>
+        </article>
+
+        <article class="memory-card card reveal">
+          <div class="memory-card__date">Лето 2023 — всегда • Классика жанра</div>
+          <h3 class="memory-card__title">«Мы выехали, захвати мои посылки!»</h3>
+          <p class="memory-card__text">
+            Обожаю нашу точную логистику в любую поездку: мы выезжаем, ты просишь маякнуть строго за 5 минут до выхода, за секунду обуваешься — и спасаешь мои заказы с маркетплейсов.
+          </p>
+          <div class="media-slot">
+            <div class="media-frame media-frame--voice">
+              <div class="voice-label">🎤 Голосовое от Кати (0:08)</div>
+              <audio src="media/slot-03.m4a" controls preload="metadata"></audio>
+            </div>
+            <p class="media-caption">
+              Голосовое Кати перед поездкой — эталон наших семейных сборов и просьбы прихватить посылки.
+            </p>
+          </div>
+        </article>
+
+        <article class="memory-card card reveal">
+          <div class="memory-card__date">Ноябрь 2023 • Сестринская индульгенция</div>
+          <h3 class="memory-card__title">«На правах старшей сестры»</h3>
+          <p class="memory-card__text">
+            Когда на каникулах тебя пытались затащить в актовый зал вместо нашей пятничной прогулки, мы быстро оформили тебе официальное освобождение. Твоё победное «ура спасибо!» и приезд в гости к часу дня — в самое сердечко.
+          </p>
+
+          <div class="media-slot">
+            <div class="media-frame media-frame--voice">
+              <div class="voice-label">🎤 Голосовое от Кати (0:12)</div>
+              <audio src="media/slot-04.m4a" controls preload="metadata"></audio>
+            </div>
+            <p class="media-caption">
+              То самое голосовое, где Катя официально разрешает не идти в школу «на правах старшей сестры».
+            </p>
+          </div>
+
+          <div class="media-slot">
+            <div class="media-frame media-frame--voice">
+              <div class="voice-label">🎤 Ответное голосовое Насти (0:06)</div>
+              <audio src="media/slot-05.m4a" controls preload="metadata"></audio>
+            </div>
+            <p class="media-caption">
+              Твой смешной ответ через минуту — про «весомый аргумент для классухи».
+            </p>
+          </div>
+        </article>
+
+        <article class="memory-card card reveal">
+          <div class="memory-card__date">7 декабря 2023 • Семейный праздник</div>
+          <h3 class="memory-card__title">Первый день рождения Мирочки</h3>
+          <p class="memory-card__text">
+            Утром твоё нежное <em>«катюш привет, с днём рождения мирочку🩷»</em>, а вечером — <em>«скинь фотки плиз)»</em>. Так ценно, какая у Мируси любящая и внимательная тётя Настя.
+          </p>
+          <div class="media-slot">
+            <div class="media-frame media-frame--photo">
+              <img src="media/slot-06.jpg" alt="Катя и Мирочка на первом дне рождения" />
+            </div>
+            <p class="media-caption">
+              Праздничное домашнее фото Кати и годовалой Мирочки среди шаров и гирлянды первых 12 месяцев, отправленное по твоей просьбе.
+            </p>
+          </div>
+        </article>
+
+        <article class="memory-card card reveal">
+          <div class="memory-card__date">14–19 декабря 2023 • Красота к Новому году</div>
+          <h3 class="memory-card__title">Закрытая дверь, 5 часов 40 минут и вау-эффект</h3>
+          <p class="memory-card__text">
+            Целая предновогодняя спецоперация: сфоткать волосы со спины, доехать на 95-м до Центрального рынка, подёргать закрытую дверь студии, высидеть почти шесть часов и выйти счастливой — с идеально гладкими волосами, чокопайкой и сертификатом «либо тебе, либо мне 100% пригодится».
+          </p>
+
+          <div class="media-slot">
+            <div class="media-frame media-frame--photo">
+              <img src="media/slot-07.jpg" alt="Волосы Насти до процедуры" />
+            </div>
+            <p class="media-caption">
+              Фото твоих длинных волос «до», которое ты скидывала для мастера перед записью на кератин.
+            </p>
+          </div>
+
+          <div class="media-slot">
+            <div class="media-frame media-frame--round">
+              <video src="media/slot-08.mp4" controls playsinline preload="metadata"></video>
+            </div>
+            <p class="media-caption">
+              Твой счастливый вечерний кружок сразу после процедуры, на который я ответила: «Ваувауваувау, нереал!».
+            </p>
+          </div>
+        </article>
+
+        <article class="memory-card card reveal">
+          <div class="memory-card__date">8 марта 2024 • Лучшая открытка</div>
+          <h3 class="memory-card__title">«Спасибо за то, что ты есть у меня!»</h3>
+          <p class="memory-card__text">
+            Этот глазастый зверёк с белыми тюльпанами сказал всё лучше любых официальных тостов. И я могу повторить тебе ровно те же слова в любой день года.
+          </p>
+          <div class="media-slot">
+            <div class="media-frame media-frame--photo">
+              <img src="media/slot-09.jpg" alt="Открытка с 8 Марта от Насти" />
+            </div>
+            <p class="media-caption">
+              Милая мем-открытка из чата, которую ты прислала мне на 8 Марта.
+            </p>
+          </div>
+        </article>
+
+        <article class="memory-card card reveal">
+          <div class="memory-card__date">Июнь 2024 • Внезапный архив</div>
+          <h3 class="memory-card__title">Легендарный леопардовый лук</h3>
+          <p class="memory-card__text">
+            Среди твоего трудового лета, когда ты бегала смены на Солдатском пляже и мечтала вырваться на тёплое море, я откопала в архивах этот шедевр с косой. Твоё «пххпхахах» стоило каждой секунды поисков!
+          </p>
+          <div class="media-slot">
+            <div class="media-frame media-frame--photo">
+              <img src="media/slot-10.jpg" alt="Архивное фото Насти" />
+            </div>
+            <p class="media-caption">
+              Архивный кадр с тобой в леопардовом комплекте, присланный для поднятия настроения летом 2024-го.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="tree-section">
+      <div class="card">
+        <div class="section__eyebrow">Интерактивная ёлочка</div>
+        <h2 class="section__title">Зажги игрушки наших мелочей</h2>
+        <p class="section__desc">
+          Нажми на каждую игрушку на ёлке (или на кнопочки под ней) — за каждой спрятана маленькая деталь, которую поймём только мы.
+        </p>
+
+        <div class="tree-widget">
+          <div class="tree-counter" id="tree-counter">Зажжено игрушек: 0 из 5</div>
+
+          <div class="tree-stage">
+            <svg class="tree-svg" viewBox="0 0 260 300" role="img" aria-label="Новогодняя ёлка с пятью игрушками">
+              <polygon class="tree-star" id="tree-star" points="130,12 137,28 155,30 141,41 145,58 130,49 115,58 119,41 105,30 123,28" />
+              <rect x="114" y="252" width="32" height="30" rx="6" fill="#6b442a" />
+              <polygon points="130,46 58,128 202,128" fill="#1d4d3e" />
+              <polygon points="130,96 42,192 218,192" fill="#184235" />
+              <polygon points="130,150 26,256 234,256" fill="#13362b" />
+              <path d="M82,114 Q130,136 178,110" fill="none" stroke="rgba(244, 201, 126, 0.35)" stroke-width="2" stroke-dasharray="4 4" />
+              <path d="M64,174 Q130,202 196,170" fill="none" stroke="rgba(244, 201, 126, 0.35)" stroke-width="2" stroke-dasharray="4 4" />
+              <path d="M48,236 Q130,262 212,230" fill="none" stroke="rgba(244, 201, 126, 0.35)" stroke-width="2" stroke-dasharray="4 4" />
+
+              <g class="tree-ornament" data-ornament="0" tabindex="0" role="button" aria-label="Игрушка 1: Красная колонка">
+                <circle cx="130" cy="96" r="17" />
+                <text x="130" y="102" text-anchor="middle">🔊</text>
+              </g>
+              <g class="tree-ornament" data-ornament="1" tabindex="0" role="button" aria-label="Игрушка 2: Чебурек с вишней">
+                <circle cx="92" cy="154" r="17" />
+                <text x="92" y="160" text-anchor="middle">🍒</text>
+              </g>
+              <g class="tree-ornament" data-ornament="2" tabindex="0" role="button" aria-label="Игрушка 3: Курт Кобейн и Винкс">
+                <circle cx="168" cy="158" r="17" />
+                <text x="168" y="164" text-anchor="middle">🎸</text>
+              </g>
+              <g class="tree-ornament" data-ornament="3" tabindex="0" role="button" aria-label="Игрушка 4: Фиолетовый топ">
+                <circle cx="80" cy="220" r="17" />
+                <text x="80" y="226" text-anchor="middle">💜</text>
+              </g>
+              <g class="tree-ornament" data-ornament="4" tabindex="0" role="button" aria-label="Игрушка 5: Рыба и мясо для мозга">
+                <circle cx="174" cy="224" r="17" />
+                <text x="174" y="230" text-anchor="middle">🐟</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="tree-pills" id="tree-pills">
+            <button class="tree-pill" type="button" data-ornament="0">🔊 Колонка</button>
+            <button class="tree-pill" type="button" data-ornament="1">🍒 Чебурек с вишней</button>
+            <button class="tree-pill" type="button" data-ornament="2">🎸 Курт и Сиреникс</button>
+            <button class="tree-pill" type="button" data-ornament="3">💜 Топ в коридоре</button>
+            <button class="tree-pill" type="button" data-ornament="4">🐟 Для мозга</button>
+          </div>
+
+          <div class="tree-note" id="tree-note">
+            <div class="tree-note__title" id="tree-note__title">Нажми на любую игрушку ✨</div>
+            <p class="tree-note__text" id="tree-note__text">
+              И здесь появится маленькая тёплая деталь из нашей переписки.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="final-wish">
+      <div class="card card--final">
+        <div class="section__eyebrow">Главные слова в Новый год</div>
+        <h2 class="section__title">Моей крошечке и любимой сестрёнке ❤️‍🩹</h2>
+
+        <div class="letter-text">
+          <p>
+            Настюш, когда-то в декабре я слушала твои голосовые, и у меня буквально слёзы на глаза накатили от того, насколько взрослой, умной и мудрой ты стала. С тех пор я горжусь тобой только сильнее.
+          </p>
+          <p>
+            Пусть в новом году тебе не придётся бегать по 43 тысячи шагов на гудящих ногах ради того, о чём ты мечтаешь — пусть всё хорошее приходит к тебе по любви, спокойно и в радость. Всегда ставь себя на первое место, доверяй своему чутью (оно у тебя работает безошибочно!), окружай себя только надёжными и тёплыми людьми.
+          </p>
+          <p>
+            Не забывай высыпаться, отдыхать и кушать меньше гадостей — про мясо и жирную рыбу для мозга я всё ещё помню 😅
+          </p>
+          <p>
+            И помни моё единственное бессрочное правило на правах старшей сестры: <strong>никогда не опускай руки</strong>. А я обещаю, что всегда буду рядом. Если станет тревожно, грустно, понадобится совет или просто будет нечего делать — записывай мне хоть десятиминутные голосовые и приезжай в гости. Мы с Лёшей и Мирочкой всегда твоя опора. Вдох-выдох — и любое дело разрулим вместе.
+          </p>
+          <p class="final-sign">
+            С Новым годом, Настюшка!<br />
+            Очень сильно тебя люблю ❤️‍🔥<br />
+            <span>Твоя Катя</span>
+          </p>
+        </div>
+
+        <div class="final-hug">
+          <button class="btn btn--hug" id="hug-btn" type="button">
+            Обнять Катю в ответ 🫂💘
+          </button>
+          <p class="final-hug__reply hidden" id="hug-reply">
+            Объятие доставлено! Теперь можешь скинуть мне в Телеграм своё фирменное «💘» или написать «приехала)» — я всегда тебя жду 🩷
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Собрано с любовью из нашего настоящего чата • Только для Настюши❤️‍🔥</p>
+    </footer>
+  </main>
+
+  <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
